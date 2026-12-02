@@ -1,238 +1,4 @@
-/* ==================================================
-   ÍNDICE - principal-page.css
-   1. Header
-   2. Botones (.btn)
-   3. Iconos
-   4. Hero
-      4.1 Badge de certificados
-      4.2 Buscador (.search)
-      4.3 Imagen, etiqueta en vivo y tarjeta del doctor
-   5. Categorias y chips
-   6. Como funciona (.steps y .step-card)
-   7. Footer
-   8. Animaciones (@keyframes)
-   9. Responsive
-      9.1 Tablet
-      9.2 Movil
-   ================================================== */
-
-/* 1. HEADER */
-
-.header {
-  height: var(--header-height);
-  background-color: var(--color-header-bg);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: var(--shadow-header);
-
-  & .header__container {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  & .header__logo {
-    width: 120px;
-    filter: var(--logo-filter);
-  }
-
-  & .header__nav {
-    display: flex;
-    justify-content: center;
-    flex: 1;
-  }
-
-  & .header__list {
-    display: flex;
-    gap: var(--space-1);
-  }
-
-  & .header__link {
-    display: inline-block;
-    color: var(--color-text-secondary);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-medium);
-    padding: var(--space-2-5);
-    border-radius: var(--radius-sm);
-    transition:
-      background-color var(--transition-base),
-      color var(--transition-base);
-
-    &:hover {
-      background-color: var(--color-hover-overlay);
-      color: var(--color-text-primary);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-  }
-
-  & .header__actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  & .header__menu-btn {
-    display: none;
-    color: var(--color-text-primary);
-    padding: var(--space-2);
-    border-radius: var(--radius-sm);
-
-    &:hover {
-      background-color: var(--color-hover-overlay);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-
-    & .header__menu-icon {
-      width: 24px;
-      height: 24px;
-    }
-  }
-}
-
-/* 1.1 SWITCH DE TEMA */
-
-.theme-switch {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-  width: 60px;
-  height: 30px;
-  padding-inline: 7px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-field);
-  border: 1px solid var(--color-border-strong);
-  transition: background-color var(--transition-base);
-
-  &:hover {
-    background-color: var(--color-field-hover);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-  }
-
-  /* El circulo que se desliza */
-  & .theme-switch__thumb {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 24px;
-    height: 24px;
-    border-radius: var(--radius-circle);
-    background-color: var(--color-primary);
-    box-shadow: var(--shadow-xs);
-    transition: transform var(--transition-base);
-  }
-
-  /* Los iconos van encima del circulo */
-  & .theme-switch__icon {
-    position: relative;
-    z-index: 1;
-    width: 16px;
-    height: 16px;
-    color: var(--color-text-tertiary);
-    transition: color var(--transition-base);
-  }
-
-  /* Modo claro: el sol esta activo */
-  & .theme-switch__icon--sun {
-    color: var(--color-on-primary);
-  }
-
-  /* Modo oscuro: el circulo se va a la derecha */
-  &[aria-checked="true"] {
-    & .theme-switch__thumb {
-      transform: translateX(30px);
-    }
-
-    & .theme-switch__icon--sun {
-      color: var(--color-text-tertiary);
-    }
-
-    & .theme-switch__icon--moon {
-      color: var(--color-on-primary);
-    }
-  }
-}
-
-/* 2. BOTONES */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 0;
-  border-radius: var(--radius-md);
-  font: inherit;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  cursor: pointer;
-  transition:
-    background-color var(--transition-base),
-    color var(--transition-base),
-    transform var(--transition-fast);
-
-  &:active {
-    transform: scale(0.96);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-}
-
-.btn--ghost {
-  background-color: transparent;
-  color: var(--color-text-primary);
-}
-
-.btn--ghost:not(:disabled):hover {
-  background-color: var(--color-hover-overlay);
-}
-
-.btn--primary {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--primary:not(:disabled):hover {
-  background-color: var(--color-primary-hover);
-}
-
-.btn--accent {
-  background-color: var(--color-accent);
-  color: var(--color-on-primary);
-}
-
-.btn--accent:not(:disabled):hover {
-  background-color: var(--color-accent-hover);
-}
-
-/* 3. ICONOS */
-
-.icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-/* 4. HERO */
+/* 1. HERO */
 
 .hero {
   position: relative;
@@ -291,7 +57,7 @@
   font-weight: var(--fw-medium);
 }
 
-/* 4.1 Badge de certificados */
+/* 1.1 BADGE */
 
 .badge {
   display: inline-flex;
@@ -311,14 +77,9 @@
     height: 16px;
     color: var(--color-success-text);
   }
-
-  & .badge__dot {
-    width: 14px;
-    height: 14px;
-  }
 }
 
-/* 4.2 Buscador */
+/* 1.2 BUSCADOR */
 
 .search {
   width: 100%;
@@ -396,13 +157,8 @@
   }
 }
 
-.search__field--topic {
+.search__field--specialty {
   flex: 1.5;
-  min-width: 0;
-}
-
-.search__field--date {
-  flex: 1;
   min-width: 0;
 }
 
@@ -423,10 +179,6 @@
   }
 }
 
-.search__field--date .search__input {
-  cursor: pointer;
-}
-
 .search__button {
   height: max(48px, 3rem);
   padding-inline: var(--space-6);
@@ -437,7 +189,7 @@
 .search__guarantees {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
   margin-top: var(--space-4);
@@ -456,13 +208,9 @@
     height: 14px;
     color: var(--color-text-tertiary);
   }
-
-  & .search__star {
-    color: var(--color-accent);
-  }
 }
 
-/* 4.3 Imagen, etiqueta en vivo y tarjeta del doctor */
+/* 1.3 IMAGEN Y TARJETA DEL DOCTOR */
 
 .hero__frame {
   width: 100%;
@@ -483,35 +231,6 @@
   transform: scale(1.05);
 }
 
-.live-tag {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  display: flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-card);
-  color: var(--color-text-primary);
-  border-radius: var(--radius-full);
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-semibold);
-  box-shadow: var(--shadow-sm);
-
-  & .icon {
-    width: 16px;
-    height: 16px;
-    color: var(--color-success-text);
-  }
-
-  & .live-tag__dot {
-    width: 12px;
-    height: 12px;
-    color: var(--color-success);
-    animation: pulso 1.6s ease-in-out infinite;
-  }
-}
-
 .doctor-card {
   position: absolute;
   left: var(--space-4);
@@ -528,7 +247,7 @@
 }
 
 .doctor-card__avatar {
-  grid-row: 1 / 4;
+  grid-row: 1 / 3;
   border-radius: var(--radius-circle);
   object-fit: cover;
 }
@@ -562,27 +281,7 @@
   }
 }
 
-.doctor-card__rating {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  color: var(--color-text-primary);
-
-  & .icon {
-    width: 13px;
-    height: 13px;
-    color: var(--color-rating);
-  }
-}
-
-.doctor-card__reviews {
-  font-weight: var(--fw-regular);
-  color: var(--color-text-secondary);
-}
-
-/* 5. CATEGORIAS Y CHIPS */
+/* 2. CATEGORIAS Y CHIPS */
 
 .categories {
   padding-block: var(--space-2) var(--space-18);
@@ -626,6 +325,9 @@
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-2-5) var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
@@ -651,14 +353,7 @@
   }
 }
 
-.chip--active,
-.chip--active:hover {
-  background: var(--color-selected);
-  border-color: var(--color-selected);
-  color: var(--color-on-selected);
-}
-
-/* 6. COMO FUNCIONA */
+/* 3. COMO FUNCIONA */
 
 .steps__container {
   display: flex;
@@ -692,6 +387,7 @@
 
 .steps__cards {
   width: 100%;
+  list-style: none;
   display: flex;
   align-items: stretch;
   gap: var(--space-6);
@@ -809,130 +505,7 @@
   }
 }
 
-/* 7. FOOTER */
-
-.footer {
-  min-height: 400px;
-  background-color: var(--color-footer-bg);
-  font-size: var(--fs-md);
-
-  & .footer__container {
-    min-height: 400px;
-    padding: var(--space-16) var(--space-12) var(--space-12);
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    grid-template-rows: 1fr auto;
-    grid-template-areas:
-      'info specialties resources legal'
-      'privacy privacy privacy privacy';
-    column-gap: var(--space-8);
-    row-gap: var(--space-12);
-    align-items: start;
-  }
-
-  & .footer__main {
-    display: contents;
-  }
-
-  & .footer__info {
-    grid-area: info;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
-  }
-
-  & .footer__column--specialties {
-    grid-area: specialties;
-  }
-
-  & .footer__column--resources {
-    grid-area: resources;
-  }
-
-  & .footer__column--legal {
-    grid-area: legal;
-  }
-
-  & .footer__logo {
-    width: 100px;
-    filter: var(--logo-filter);
-  }
-
-  & .footer__heading {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    margin-bottom: var(--space-2-5);
-    color: var(--color-text-primary);
-  }
-
-  & .footer__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2-5);
-  }
-
-  & .footer__text,
-  & .footer__link {
-    color: var(--color-text-secondary);
-    font-weight: var(--fw-semibold);
-  }
-
-  & .footer__link {
-    transition: color var(--transition-fast);
-
-    &:hover {
-      color: var(--color-footer-link-hover);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-  }
-
-  & .footer__badge {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1-5) var(--space-3);
-    background-color: var(--color-footer-badge-bg);
-    border-radius: var(--radius-md);
-    font-size: var(--fs-2xs);
-    font-weight: var(--fw-semibold);
-    color: var(--color-footer-badge-text);
-  }
-
-  & .footer__bottom {
-    grid-area: privacy;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: 'copyright links';
-    align-items: center;
-  }
-
-  & .footer__copyright {
-    grid-area: copyright;
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--color-text-secondary);
-    font-weight: var(--fw-medium);
-  }
-
-  & .footer__legal {
-    grid-area: links;
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-
-    & .footer__link {
-      font-weight: var(--fw-medium);
-    }
-  }
-}
-
-/* 8. ANIMACIONES */
+/* 4. ANIMACIONES */
 
 @keyframes aparecer {
   0% {
@@ -951,51 +524,10 @@
   }
 }
 
-@keyframes pulso {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
+/* 5. RESPONSIVE */
 
-  50% {
-    transform: scale(1.6);
-    opacity: 0.4;
-  }
-
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-/* 9. RESPONSIVE */
-
-/* 9.1 Tablet: 768px - 1023px */
+/* 5.1 TABLET */
 @media (max-width: 1023px) {
-  .header .header__nav {
-    display: none;
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    background-color: var(--color-header-bg);
-    box-shadow: var(--shadow-header);
-    padding: var(--space-4) var(--lateral-spacing);
-  }
-
-  .header .header__menu-btn {
-    display: flex;
-    align-items: center;
-  }
-
-  .header .header__nav.header__nav--open {
-    display: block;
-  }
-
-  .header .header__list {
-    flex-direction: column;
-  }
-
   .hero__container {
     flex-direction: column;
     align-items: stretch;
@@ -1017,36 +549,12 @@
 
   .step-card {
     flex: 1 1 300px;
-    min-height: 320px;
-  }
-
-  .footer .footer__container {
-    padding: var(--space-14) var(--lateral-spacing) var(--space-10);
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas:
-      'info info info'
-      'specialties resources legal'
-      'privacy privacy privacy';
-    row-gap: var(--space-10);
+    min-height: 0;
   }
 }
 
-/* 9.2 Movil: hasta 767px */
+/* 5.2 MOVIL */
 @media (max-width: 767px) {
-  .header .header__logo {
-    width: 96px;
-  }
-
-  .header .header__actions {
-    gap: 0;
-  }
-
-  .header__actions .btn {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--fs-sm);
-  }
-
   .hero__container {
     gap: var(--space-8);
     padding-block: var(--space-8) var(--space-12);
@@ -1073,13 +581,13 @@
     flex-direction: column;
   }
 
-  .search__field--topic,
-  .search__field--date {
-    flex: none;
-  }
-
   .search__guarantees {
     justify-content: flex-start;
+  }
+
+  .doctor-card {
+    position: static;
+    margin: var(--space-3);
   }
 
   .categories {
@@ -1101,10 +609,6 @@
     margin-top: var(--space-5);
   }
 
-  .chip {
-    padding: var(--space-2) var(--space-4);
-  }
-
   .steps__description {
     width: 100%;
   }
@@ -1112,38 +616,12 @@
   .steps__cards {
     flex-direction: column;
     margin-top: var(--space-10);
-    margin-bottom: var(--space-14);
+    margin-bottom: var(--space-6);
   }
 
   .step-card {
     flex: none;
     width: 100%;
-    min-height: 0;
     padding: var(--space-6);
-  }
-
-  .footer .footer__container {
-    padding-block: var(--space-12) var(--space-8);
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'info'
-      'specialties'
-      'resources'
-      'legal'
-      'privacy';
-    row-gap: var(--space-8);
-  }
-
-  .footer .footer__bottom {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'links'
-      'copyright';
-    row-gap: var(--space-4);
-  }
-
-  .footer .footer__legal {
-    flex-wrap: wrap;
-    gap: var(--space-4);
   }
 }

@@ -3,32 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mente | Psicólogos online y presenciales - Agenda tu cita hoy</title>
+    <title>Mente | Encuentra psicólogo y agenda tu cita</title>
     <meta
       name="description"
-      content="Conecta con +180 psicólogos certificados para terapia online y presencial. Videollamadas seguras, primera sesión en 24h, 4.9/5 satisfacción. Agenda tu cita en 2 minutos."
+      content="Encuentra psicólogos en Baja California Sur, revisa su perfil y agenda tu cita en línea o presencial en pocos pasos."
     />
-    <meta
-      property="og:title"
-      content="Mente | Psicólogos online y presenciales - Agenda tu cita hoy"
-    />
-    <meta
-      property="og:description"
-      content="Conecta con +180 psicólogos certificados para terapia online y presencial. Videollamadas seguras, primera sesión en 24h, 4.9/5 satisfacción."
-    />
-    <meta property="og:image" content="assets/img/mente-logo.webp" />
-    <meta property="og:url" content="https://mente.es/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Mente | Psicólogos online y presenciales"
-    />
-    <meta
-      name="twitter:description"
-      content="Terapia psicológica profesional y cercana. Psicólogos certificados, videollamadas seguras, agenda en 2 minutos."
-    />
-    <meta name="twitter:image" content="assets/img/mente-logo.webp" />
-    <link rel="canonical" href="https://mente.es/" />
     <link
       rel="preload"
       as="font"
@@ -36,53 +15,42 @@
       crossorigin
       href="assets/fonts/PlusJakartaSans.ttf"
     />
-    <link rel="preload" as="image" href="assets/img/mente-logo.webp" />
-    <link rel="preload" as="image" href="assets/img/psychology-meeting.webp" />
 
     <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
     <link rel="stylesheet" href="styles/principal-page.css" />
 
     <script type="module" src="scripts/components/header-menu.js"></script>
     <script type="module" src="scripts/components/theme-switch.js"></script>
-    
-    <script src="scripts/components/search.js" defer></script>
+    <script type="module" src="scripts/components/session-header.js"></script>
+    <script type="module" src="scripts/pages/home.js"></script>
   </head>
   <body>
-    <svg
-      aria-hidden="true"
-      style="position: absolute; width: 0; height: 0; overflow: hidden"
-    >
-      <use xlink:href="assets/icons/sprite.svg#tag-dot"></use>
-      <use xlink:href="assets/icons/sprite.svg#tag-verified"></use>
-      <use xlink:href="assets/icons/sprite.svg#videocam"></use>
-      <use xlink:href="assets/icons/sprite.svg#building"></use>
-      <use xlink:href="assets/icons/sprite.svg#search"></use>
-      <use xlink:href="assets/icons/sprite.svg#calendar"></use>
-      <use xlink:href="assets/icons/sprite.svg#arrow-right"></use>
-      <use xlink:href="assets/icons/sprite.svg#shield-check"></use>
-      <use xlink:href="assets/icons/sprite.svg#bolt"></use>
-      <use xlink:href="assets/icons/sprite.svg#star"></use>
-      <use xlink:href="assets/icons/sprite.svg#list-search"></use>
-      <use xlink:href="assets/icons/sprite.svg#lock-cog"></use>
-      <use xlink:href="assets/icons/sprite.svg#copyright"></use>
-    </svg>
-
+    <!-- HEADER -->
     <header class="header">
       <div class="container header__container">
-        <img
-          src="assets/img/mente-logo.webp"
-          class="header__logo"
-          alt="mente logo"
-        />
+        <a href="index.html" class="header__brand">
+          <img
+            src="assets/img/mente-logo.webp"
+            class="header__logo"
+            alt="Mente, ir al inicio"
+          />
+        </a>
 
-        <nav class="header__nav" id="header-nav">
+        <nav class="header__nav" id="header-nav" aria-label="Navegación principal">
           <ul class="header__list">
-            <li><a href="pages/psychologists.html" class="header__link">Encontrar psicólogo</a></li>
-            <li><a href="#" class="header__link">Terapia online</a></li>
-            <li><a href="#" class="header__link">Instituciones</a></li>
-            <li><a href="#" class="header__link">Cómo funciona</a></li>
-            <li><a href="#" class="header__link">Para profesionales</a></li>
+            <li>
+              <a href="pages/psychologists.html" class="header__link">Encontrar psicólogo</a>
+            </li>
+            <li>
+              <a href="#how-it-works" class="header__link">Cómo funciona</a>
+            </li>
           </ul>
+
+          <div class="header__session" data-root="">
+            <a href="pages/login.html" class="btn btn--ghost">Iniciar sesión</a>
+            <a href="pages/login.html?mode=register" class="btn btn--primary">Registrarse</a>
+          </div>
         </nav>
 
         <div class="header__actions">
@@ -94,129 +62,110 @@
             aria-label="Modo oscuro"
           >
             <span class="theme-switch__thumb"></span>
-
-            <svg
-              class="theme-switch__icon theme-switch__icon--sun"
-              aria-hidden="true"
-            >
-              <use xlink:href="assets/icons/sprite.svg#sun"></use>
+            <svg class="theme-switch__icon theme-switch__icon--sun" aria-hidden="true">
+              <use href="assets/icons/sprite.svg#sun"></use>
             </svg>
-
-            <svg
-              class="theme-switch__icon theme-switch__icon--moon"
-              aria-hidden="true"
-            >
-              <use xlink:href="assets/icons/sprite.svg#moon"></use>
+            <svg class="theme-switch__icon theme-switch__icon--moon" aria-hidden="true">
+              <use href="assets/icons/sprite.svg#moon"></use>
             </svg>
           </button>
-
-          <a href="pages/login.html" class="btn btn--ghost">Iniciar sesión</a>
-          <a href="pages/login.html" class="btn btn--primary">Registrarse</a>
         </div>
 
         <button
           class="header__menu-btn"
           type="button"
-          aria-label="Abrir menu"
+          aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="header-nav"
         >
-          <svg class="icon header__menu-icon" aria-hidden="true">
-            <use xlink:href="assets/icons/sprite.svg#menu"></use>
+          <svg class="header__menu-icon" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#menu"></use>
           </svg>
         </button>
       </div>
     </header>
 
     <main>
+      <!-- HERO -->
       <section class="hero">
         <div class="container hero__container">
           <div class="hero__info">
             <div class="badge">
-              <svg class="icon badge__dot" aria-hidden="true">
-                <use xlink:href="assets/icons/sprite.svg#tag-dot"></use>
-              </svg>
               <svg class="icon badge__icon" aria-hidden="true">
-                <use xlink:href="assets/icons/sprite.svg#tag-verified"></use>
+                <use href="assets/icons/sprite.svg#tag-verified"></use>
               </svg>
-              <span>+180 psicólogos certificados y colegiados</span>
+              <span>Especialistas en Baja California Sur</span>
             </div>
 
             <h1 class="hero__title">
               Cuidado psicológico profesional y
-              <span class="hero__highlight">cercano</span>, sin salir de tu
-              hogar
+              <span class="hero__highlight">cercano</span>, en línea o
+              presencial
             </h1>
 
             <p class="hero__text">
-              Conecta por videollamada segura con psicoterapeutas especializados
-              de verdad. Sesiones individuales desde la comodidad y privacidad
-              de tu espacio, a tu propio ritmo.
+              Encuentra al especialista que necesitas, revisa su perfil y agenda
+              tu cita en pocos pasos. Tu cita queda confirmada al instante.
             </p>
 
-            <form class="search" role="search" action="#" method="get">
+            <form class="search" role="search" action="pages/psychologists.html" method="get">
               <fieldset class="search__modality">
                 <legend class="sr-only">Modalidad de la sesión</legend>
 
                 <input
                   type="radio"
                   name="modality"
-                  id="online"
+                  id="modality-any"
                   class="search__radio"
-                  value="online"
+                  value=""
                   checked
                 />
-                <label for="online" class="search__option">
+                <label for="modality-any" class="search__option">Cualquier modalidad</label>
+
+                <input
+                  type="radio"
+                  name="modality"
+                  id="modality-online"
+                  class="search__radio"
+                  value="online"
+                />
+                <label for="modality-online" class="search__option">
                   <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#videocam"></use>
+                    <use href="assets/icons/sprite.svg#videocam"></use>
                   </svg>
-                  Online (Videollamada)
+                  En línea
                 </label>
 
                 <input
                   type="radio"
                   name="modality"
-                  id="in-person"
+                  id="modality-in-person"
                   class="search__radio"
-                  value="in-person"
+                  value="in_person"
                 />
-                <label for="in-person" class="search__option">
+                <label for="modality-in-person" class="search__option">
                   <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#building"></use>
+                    <use href="assets/icons/sprite.svg#building"></use>
                   </svg>
                   Presencial
                 </label>
               </fieldset>
 
               <div class="search__fields">
-                <label class="search__field search__field--topic">
-                  <span class="sr-only">Motivo de consulta</span>
+                <label class="search__field search__field--specialty">
+                  <span class="sr-only">Especialidad</span>
                   <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#search"></use>
+                    <use href="assets/icons/sprite.svg#search"></use>
                   </svg>
-                  <input
-                    type="text"
-                    name="topic"
-                    class="search__input"
-                    placeholder="Ansiedad y estrés"
-                  />
-                </label>
-
-                <label class="search__field search__field--date">
-                  <span class="sr-only">Cuándo</span>
-                  <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#calendar"></use>
-                  </svg>
-                  <select name="date" class="search__input">
-                    <option value="week">Esta semana</option>
-                    <option value="month">Este mes</option>
+                  <select name="specialty" class="search__input" id="home-specialty">
+                    <option value="">Todas las especialidades</option>
                   </select>
                 </label>
 
                 <button type="submit" class="btn btn--accent search__button">
                   Buscar
                   <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#arrow-right"></use>
+                    <use href="assets/icons/sprite.svg#arrow-right"></use>
                   </svg>
                 </button>
               </div>
@@ -224,23 +173,21 @@
               <ul class="search__guarantees">
                 <li>
                   <svg class="icon" aria-hidden="true">
-                    <use
-                      xlink:href="assets/icons/sprite.svg#shield-check"
-                    ></use>
+                    <use href="assets/icons/sprite.svg#shield-check"></use>
                   </svg>
-                  100% Confidencial y cifrado
+                  Tus datos sensibles se guardan cifrados
                 </li>
                 <li>
                   <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#bolt"></use>
+                    <use href="assets/icons/sprite.svg#bolt"></use>
                   </svg>
-                  Primera sesión en 24h
+                  Confirmación inmediata
                 </li>
                 <li>
-                  <svg class="icon search__star" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#star"></use>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/sprite.svg#calendar"></use>
                   </svg>
-                  4.9/5 satisfacción
+                  Pagas directo al profesional
                 </li>
               </ul>
             </form>
@@ -251,18 +198,8 @@
               <img
                 src="assets/img/psychology-meeting.webp"
                 class="hero__image"
-                alt="Persona en videollamada con su psicólogo"
+                alt="Persona en sesión de terapia con su psicóloga"
               />
-
-              <div class="live-tag">
-                <svg class="icon live-tag__dot" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#tag-dot"></use>
-                </svg>
-                <svg class="icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#videocam"></use>
-                </svg>
-                Sesión en vivo activa
-              </div>
 
               <div class="doctor-card">
                 <img
@@ -270,30 +207,21 @@
                   class="doctor-card__avatar"
                   width="48"
                   height="48"
-                  alt="Foto de perfil del Dr. Samuel Frías"
+                  alt=""
                 />
 
-                <h2 class="doctor-card__name">
+                <p class="doctor-card__name">
                   Dr. Samuel Frías
                   <svg class="icon doctor-card__verified" aria-hidden="true">
-                    <use
-                      xlink:href="assets/icons/sprite.svg#tag-verified"
-                    ></use>
+                    <use href="assets/icons/sprite.svg#tag-verified"></use>
                   </svg>
-                </h2>
+                </p>
 
                 <p class="doctor-card__availability">
                   <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#tag-dot"></use>
+                    <use href="assets/icons/sprite.svg#videocam"></use>
                   </svg>
-                  Disponible hoy para videollamada
-                </p>
-
-                <p class="doctor-card__rating">
-                  <svg class="icon" aria-hidden="true">
-                    <use xlink:href="assets/icons/sprite.svg#star"></use>
-                  </svg>
-                  4.9 <span class="doctor-card__reviews">(128 reseñas)</span>
+                  Ansiedad y estrés · En línea
                 </p>
               </div>
             </div>
@@ -301,249 +229,127 @@
         </div>
       </section>
 
+      <!-- ESPECIALIDADES -->
       <section class="categories" aria-labelledby="categories-title">
         <div class="container">
           <div class="categories__header">
             <div>
-              <p class="categories__eyebrow">Especialidades clínicas</p>
+              <p class="categories__eyebrow">Especialidades</p>
               <h2 class="categories__title" id="categories-title">
                 Explora por motivo de consulta
               </h2>
             </div>
 
             <p class="categories__description">
-              Cada proceso requiere una escucha experta. Encuentra terapeutas
-              formados con metodologías basadas en evidencia.
+              Cada proceso requiere una escucha experta. Elige un tema y te
+              mostramos a los especialistas que lo atienden.
             </p>
           </div>
 
-          <ul class="categories__chips">
+          <ul class="categories__chips" id="specialty-chips">
             <li>
-              <button
-                type="button"
-                class="chip chip--active"
-                aria-pressed="true"
-              >
-                Todas
-              </button>
-            </li>
-            <li>
-              <button type="button" class="chip" aria-pressed="false">
-                Ansiedad y estrés
-              </button>
-            </li>
-            <li>
-              <button type="button" class="chip" aria-pressed="false">
-                Depresión
-              </button>
-            </li>
-            <li>
-              <button type="button" class="chip" aria-pressed="false">
-                Terapia de pareja
-              </button>
-            </li>
-            <li>
-              <button type="button" class="chip" aria-pressed="false">
-                Autoestima y duelo
-              </button>
-            </li>
-            <li>
-              <button type="button" class="chip" aria-pressed="false">
-                Infantil y adolescente
-              </button>
-            </li>
-            <li>
-              <button type="button" class="chip" aria-pressed="false">
-                Crecimiento personal
-              </button>
+              <a href="pages/psychologists.html" class="chip">Ver todas</a>
             </li>
           </ul>
         </div>
       </section>
 
-      <section class="steps">
+      <!-- COMO FUNCIONA -->
+      <section class="steps" id="how-it-works" aria-labelledby="steps-title">
         <div class="container steps__container">
-          <span class="steps__eyebrow">Un proceso simple y transparente</span>
+          <span class="steps__eyebrow">Un proceso simple</span>
 
-          <h2 class="steps__title">¿Cómo funciona la terapia en Mente?</h2>
+          <h2 class="steps__title" id="steps-title">¿Cómo funciona Mente?</h2>
 
           <p class="steps__description">
-            Diseñado para eliminar fricciones y cuidar de tu tranquilidad desde
-            el momento en que decides iniciar tu camino.
+            Tres pasos para empezar tu proceso, sin llamadas ni mensajes de por
+            medio.
           </p>
 
-          <!-- SECCION DE CARDS -->
-
-          <div class="steps__cards">
-            <!-- PASO 1-->
-            <div class="step-card">
+          <ol class="steps__cards">
+            <li class="step-card">
               <div class="step-card__icon-wrapper">
                 <svg class="step-card__icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#list-search"></use>
+                  <use href="assets/icons/sprite.svg#list-search"></use>
                 </svg>
               </div>
-
               <div class="step-card__corner"></div>
-
               <span class="step-card__number">Paso 01</span>
-
-              <h2 class="step-card__title">1. Elige a tu psicólogo ideal</h2>
-
+              <h3 class="step-card__title">Busca a tu especialista</h3>
               <p class="step-card__text">
-                Filtra por motivo de consulta, enfoque terapéutico y lee
-                valoraciones detalladas de pacientes previos.
+                Filtra por especialidad, modalidad, ciudad y precio, y revisa el
+                perfil de cada profesional.
               </p>
-
-              <a href="#" class="step-card__link">
-                Ver perfiles verificados
+              <a href="pages/psychologists.html" class="step-card__link">
+                Ver especialistas
                 <svg class="step-card__link-icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#arrow-right"></use>
+                  <use href="assets/icons/sprite.svg#arrow-right"></use>
                 </svg>
               </a>
-            </div>
+            </li>
 
-            <!-- PASO 2-->
-            <div class="step-card step-card--alt">
+            <li class="step-card step-card--alt">
               <div class="step-card__icon-wrapper">
                 <svg class="step-card__icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#lock-cog"></use>
+                  <use href="assets/icons/sprite.svg#calendar"></use>
                 </svg>
               </div>
-
               <div class="step-card__corner"></div>
-
               <span class="step-card__number">Paso 02</span>
-
-              <h2 class="step-card__title">2. Agenda tu cita en 2 minutos</h2>
-
+              <h3 class="step-card__title">Agenda tu cita</h3>
               <p class="step-card__text">
-                Elige el día y la hora que mejor se adapten a tu rutina sin
-                intermediarios, mensajes tardíos ni llamadas.
+                Elige la modalidad, el día y la hora que te acomoden. Tu cita
+                queda confirmada en ese momento.
               </p>
+            </li>
 
-              <a href="#" class="step-card__link">
-                Disponibilidad inmediata
-                <svg class="step-card__link-icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#arrow-right"></use>
-                </svg>
-              </a>
-            </div>
-
-            <!-- PASO 3-->
-            <div class="step-card">
+            <li class="step-card">
               <div class="step-card__icon-wrapper">
                 <svg class="step-card__icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#list-search"></use>
+                  <use href="assets/icons/sprite.svg#videocam"></use>
                 </svg>
               </div>
-
               <div class="step-card__corner"></div>
-
               <span class="step-card__number">Paso 03</span>
-
-              <h2 class="step-card__title">3. Conéctate desde donde estés</h2>
-
+              <h3 class="step-card__title">Asiste a tu sesión</h3>
               <p class="step-card__text">
-                Ingresa a tu sala privada con cifrado clínico de extremo a
-                extremo desde tu computadora, tablet o móvil.
+                Entra con el enlace de tu sala virtual o acude a la dirección del
+                consultorio. El pago se hace directo con el profesional.
               </p>
-
-              <a href="#" class="step-card__link">
-                Sala 100% segura
-                <svg class="step-card__link-icon" aria-hidden="true">
-                  <use xlink:href="assets/icons/sprite.svg#arrow-right"></use>
-                </svg>
-              </a>
-            </div>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
       <div class="container footer__container">
-        <div class="footer__main">
-          <div class="footer__info">
-            <img
-              src="assets/img/mente-logo-plain.webp"
-              class="footer__logo"
-              alt="Logo de mente"
-            />
-
-            <p class="footer__text">
-              Plataforma integral de salud mental y bienestar emocional.
-              Conectamos pacientes con psicólogos colegiados y verificados para
-              consultas online y presenciales en un entorno seguro y empático.
-            </p>
-
-            <div class="footer__badge">
-              <svg class="icon" aria-hidden="true">
-                <use xlink:href="assets/icons/sprite.svg#shield-check"></use>
-              </svg>
-              Atención confidencial avalada por estándares clínicos
-            </div>
-          </div>
-
-          <div class="footer__column footer__column--specialties">
-            <h3 class="footer__heading">Especialidades</h3>
-
-            <ul class="footer__list">
-              <li><a href="#" class="footer__link">Ansiedad y estrés</a></li>
-              <li><a href="#" class="footer__link">Depresión</a></li>
-              <li><a href="#" class="footer__link">Terapia de pareja</a></li>
-              <li>
-                <a href="#" class="footer__link">Autoestima y crecimiento</a>
-              </li>
-              <li>
-                <a href="#" class="footer__link">Terapia infanto-juvenil</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer__column footer__column--resources">
-            <h3 class="footer__heading">Recursos y Ayuda</h3>
-
-            <ul class="footer__list">
-              <li>
-                <a href="#" class="footer__link">
-                  <span>Línea de crisis 24/7</span>
-                </a>
-              </li>
-              <li><a href="#" class="footer__link">Guías emocionales</a></li>
-              <li><a href="#" class="footer__link">Preguntas frecuentes</a></li>
-              <li><a href="#" class="footer__link">Contacto y soporte</a></li>
-              <li><a href="#" class="footer__link">Planes para empresas</a></li>
-            </ul>
-          </div>
-
-          <div class="footer__column footer__column--legal">
-            <h3 class="footer__heading">Legal y Ética</h3>
-
-            <ul class="footer__list">
-              <li><a href="#" class="footer__link">Términos de servicio</a></li>
-              <li><a href="#" class="footer__link">Aviso de privacidad</a></li>
-              <li><a href="#" class="footer__link">Código deontológico</a></li>
-              <li>
-                <a href="#" class="footer__link">Protección de datos médicos</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer__bottom">
-          <p class="footer__copyright">
-            <svg class="icon" aria-hidden="true">
-              <use xlink:href="assets/icons/sprite.svg#copyright"></use>
-            </svg>
-            2026 Mente Salud Mental S.L. Todos los derechos reservados.
+        <div class="footer__info">
+          <img
+            src="assets/img/mente-logo-plain.webp"
+            class="footer__logo"
+            alt="Mente"
+          />
+          <p class="footer__text">
+            Plataforma para encontrar psicólogos en Baja California Sur y agendar
+            citas en línea o presenciales.
           </p>
-
-          <ul class="footer__legal">
-            <li><a href="#" class="footer__link">Privacidad</a></li>
-            <li><a href="#" class="footer__link">Términos</a></li>
-            <li><a href="#" class="footer__link">Soporte</a></li>
-          </ul>
         </div>
+
+        <nav aria-label="Enlaces del sitio">
+          <h2 class="footer__heading">Navegación</h2>
+          <ul>
+            <li><a href="index.html" class="footer__link">Inicio</a></li>
+            <li><a href="pages/psychologists.html" class="footer__link">Encontrar psicólogo</a></li>
+            <li><a href="#how-it-works" class="footer__link">Cómo funciona</a></li>
+            <li><a href="pages/login.html" class="footer__link">Iniciar sesión</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>&copy; 2026 Mente. Todos los derechos reservados.</p>
       </div>
     </footer>
   </body>

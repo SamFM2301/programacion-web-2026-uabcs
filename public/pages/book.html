@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mente | Agendar cita</title>
+
+    <link rel="stylesheet" href="../styles/global.css" />
+    <link rel="stylesheet" href="../styles/layout.css" />
+    <link rel="stylesheet" href="../styles/book.css" />
+
+    <script type="module" src="../scripts/components/header-menu.js"></script>
+    <script type="module" src="../scripts/components/theme-switch.js"></script>
+    <script type="module" src="../scripts/components/session-header.js"></script>
+    <script type="module" src="../scripts/pages/book.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container header__container">
+        <a href="../index.html" class="header__brand">
+          <img
+            src="../assets/img/mente-logo.webp"
+            class="header__logo"
+            alt="Mente, ir al inicio"
+          />
+        </a>
+
+        <nav class="header__nav" id="header-nav" aria-label="Navegación principal">
+          <ul class="header__list">
+            <li>
+              <a href="psychologists.html" class="header__link">Encontrar psicólogo</a>
+            </li>
+            <li>
+              <a href="../index.html#how-it-works" class="header__link">Cómo funciona</a>
+            </li>
+          </ul>
+
+          <div class="header__session" data-root="../">
+            <a href="login.html" class="btn btn--ghost">Iniciar sesión</a>
+            <a href="login.html?mode=register" class="btn btn--primary">Registrarse</a>
+          </div>
+        </nav>
+
+        <div class="header__actions">
+          <button
+            class="theme-switch"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Modo oscuro"
+          >
+            <span class="theme-switch__thumb"></span>
+            <svg class="theme-switch__icon theme-switch__icon--sun" aria-hidden="true">
+              <use href="../assets/icons/sprite.svg#sun"></use>
+            </svg>
+            <svg class="theme-switch__icon theme-switch__icon--moon" aria-hidden="true">
+              <use href="../assets/icons/sprite.svg#moon"></use>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          class="header__menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="header-nav"
+        >
+          <svg class="header__menu-icon" aria-hidden="true">
+            <use href="../assets/icons/sprite.svg#menu"></use>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container booking-page">
+      <a href="psychologists.html" class="back-link" id="back-link">&leftarrow; Volver al perfil</a>
+
+      <p class="status-message" id="status" role="status">Cargando...</p>
+
+      <!-- FLUJO DE CITA -->
+      <div class="booking" id="booking" hidden>
+        <div>
+          <h1 class="page-title" id="booking-title">Agenda tu cita</h1>
+          <p class="page-subtitle" id="booking-subtitle"></p>
+        </div>
+
+        <ol class="steps" aria-label="Pasos para agendar">
+          <li class="steps__item" data-step-item="1">
+            <span class="steps__number">1</span>Modalidad
+          </li>
+          <li class="steps__item" data-step-item="2">
+            <span class="steps__number">2</span>Fecha y hora
+          </li>
+          <li class="steps__item" data-step-item="3">
+            <span class="steps__number">3</span>Tus datos
+          </li>
+          <li class="steps__item" data-step-item="4">
+            <span class="steps__number">4</span>Confirmar
+          </li>
+        </ol>
+
+        <div class="booking__layout">
+          <form class="booking__form" id="booking-form" novalidate>
+            <!-- PASO 1 -->
+            <section class="booking-step" data-step="1" aria-labelledby="step-1-title" hidden>
+              <h2 class="booking-step__title" id="step-1-title">¿Cómo quieres tu sesión?</h2>
+
+              <div class="option-list" role="radiogroup" aria-labelledby="step-1-title">
+                <label class="option" id="option-online">
+                  <input type="radio" name="modality" value="online" />
+                  <svg class="icon" aria-hidden="true">
+                    <use href="../assets/icons/sprite.svg#videocam"></use>
+                  </svg>
+                  <span>
+                    <strong class="option__title">En línea</strong>
+                    <span class="option__text">Por videollamada desde donde estés.</span>
+                  </span>
+                </label>
+
+                <label class="option" id="option-in-person">
+                  <input type="radio" name="modality" value="in_person" />
+                  <svg class="icon" aria-hidden="true">
+                    <use href="../assets/icons/sprite.svg#building"></use>
+                  </svg>
+                  <span>
+                    <strong class="option__title">Presencial</strong>
+                    <span class="option__text" id="option-address"></span>
+                  </span>
+                </label>
+              </div>
+
+              <p class="field-error" data-error-for="modality"></p>
+            </section>
+
+            <!-- PASO 2 -->
+            <section class="booking-step" data-step="2" aria-labelledby="step-2-title" hidden>
+              <h2 class="booking-step__title" id="step-2-title">Elige fecha y hora</h2>
+
+              <div class="week-nav">
+                <button type="button" class="week-nav__btn" id="prev-week" aria-label="Semana anterior">&lsaquo;</button>
+                <p class="week-nav__label" id="week-label" aria-live="polite"></p>
+                <button type="button" class="week-nav__btn" id="next-week" aria-label="Semana siguiente">&rsaquo;</button>
+              </div>
+
+              <div class="day-list" id="day-list" role="group" aria-label="Días de la semana"></div>
+
+              <p class="status-message" id="slots-status" role="status"></p>
+              <div class="time-groups" id="time-groups"></div>
+
+              <p class="field-error" data-error-for="slot"></p>
+            </section>
+
+            <!-- PASO 3 -->
+            <section class="booking-step" data-step="3" aria-labelledby="step-3-title" hidden>
+              <h2 class="booking-step__title" id="step-3-title">Tus datos</h2>
+
+              <div class="booking-step__fields" id="patient-fields">
+                <div class="form-field">
+                  <label class="form-label" for="patient-name">Nombre completo</label>
+                  <input class="form-input" id="patient-name" type="text" readonly aria-describedby="patient-name-hint" />
+                  <p class="form-hint" id="patient-name-hint">Es el nombre de tu cuenta.</p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="patient-phone">Teléfono</label>
+                  <input class="form-input" id="patient-phone" type="text" readonly aria-describedby="patient-phone-hint" />
+                  <p class="form-hint" id="patient-phone-hint">Es el teléfono de tu cuenta.</p>
+                </div>
+              </div>
+
+              <div class="booking-step__fields" id="external-fields" hidden>
+                <div class="form-field">
+                  <label class="form-label" for="external-name">Nombre del paciente</label>
+                  <input class="form-input" id="external-name" name="externalName" type="text" maxlength="100" autocomplete="off" aria-describedby="external-name-hint" />
+                  <p class="form-hint" id="external-name-hint">Paciente que no tiene cuenta en Mente.</p>
+                  <p class="field-error" data-error-for="externalName"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="notes">¿Qué te gustaría trabajar en esta sesión? (opcional)</label>
+                <textarea class="form-input form-input--area" id="notes" name="notes" rows="4" maxlength="500" aria-describedby="notes-hint"></textarea>
+                <p class="form-hint" id="notes-hint">Solo lo verá el especialista. Máximo 500 caracteres.</p>
+                <p class="field-error" data-error-for="notes"></p>
+              </div>
+            </section>
+
+            <!-- PASO 4 -->
+            <section class="booking-step" data-step="4" aria-labelledby="step-4-title" hidden>
+              <h2 class="booking-step__title" id="step-4-title">Confirma tu cita</h2>
+              <p class="form-hint">Revisa los datos antes de confirmar.</p>
+              <dl class="details" id="confirm-details"></dl>
+              <p class="notice">El pago se realiza directamente con el profesional.</p>
+            </section>
+          </form>
+
+          <!-- RESUMEN -->
+          <aside class="summary" aria-labelledby="summary-title">
+            <h2 class="summary__title" id="summary-title">Resumen de tu cita</h2>
+
+            <div class="summary__psychologist">
+              <img src="../assets/img/psychologist-profile.webp" class="summary__photo" width="56" height="56" alt="" />
+              <div>
+                <p class="summary__name" id="summary-name"></p>
+                <p class="summary__specialty" id="summary-specialty"></p>
+              </div>
+            </div>
+
+            <dl class="details" id="summary-details"></dl>
+
+            <p class="status-message" id="booking-message" role="alert"></p>
+
+            <div class="summary__actions">
+              <button type="submit" form="booking-form" class="btn btn--primary btn--block" id="next-button" aria-describedby="next-hint">Continuar</button>
+              <button type="button" class="btn btn--secondary btn--block" id="prev-button">Atrás</button>
+              <p class="form-hint" id="next-hint" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- CITA AGENDADA -->
+      <section class="result" id="success" aria-labelledby="success-title" hidden>
+        <span class="result__icon result__icon--success" aria-hidden="true">&check;</span>
+        <h1 class="result__title" id="success-title" tabindex="-1">¡Tu cita está agendada!</h1>
+        <p class="result__text" id="success-text"></p>
+        <dl class="details result__details" id="success-details"></dl>
+        <div class="result__actions">
+          <a href="my-appointments.html" class="btn btn--primary" id="success-link">Ver mis citas</a>
+          <a href="psychologists.html" class="btn btn--secondary">Volver al buscador</a>
+        </div>
+      </section>
+
+      <!-- ERROR AL AGENDAR -->
+      <section class="result" id="failure" aria-labelledby="failure-title" hidden>
+        <span class="result__icon result__icon--error" aria-hidden="true">!</span>
+        <h1 class="result__title" id="failure-title" tabindex="-1">No pudimos agendar tu cita</h1>
+        <p class="result__text" id="failure-text"></p>
+        <div class="result__actions">
+          <button type="button" class="btn btn--primary" id="retry-button">Intentar de nuevo</button>
+          <a href="psychologists.html" class="btn btn--secondary">Volver al buscador</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__info">
+          <img
+            src="../assets/img/mente-logo-plain.webp"
+            class="footer__logo"
+            alt="Mente"
+          />
+          <p class="footer__text">
+            Plataforma para encontrar psicólogos en Baja California Sur y agendar
+            citas en línea o presenciales.
+          </p>
+        </div>
+
+        <nav aria-label="Enlaces del sitio">
+          <h2 class="footer__heading">Navegación</h2>
+          <ul>
+            <li><a href="../index.html" class="footer__link">Inicio</a></li>
+            <li><a href="psychologists.html" class="footer__link">Encontrar psicólogo</a></li>
+            <li><a href="../index.html#how-it-works" class="footer__link">Cómo funciona</a></li>
+            <li><a href="login.html" class="footer__link">Iniciar sesión</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>&copy; 2026 Mente. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

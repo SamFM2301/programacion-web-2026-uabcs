@@ -1,149 +1,197 @@
-import Swal from '../../vendor/sweetalert2/sweetalert2.esm.all.min.js'
-import { validatePsychologist } from '../utils/validators.js'
+import { createPsychologistCard } from '../components/psychologist-card.js'
 import { showErrors, clearErrors } from '../utils/ui.js'
 
-const API_URL = '../api/psychologists.php'
+const ROOT = '../'
+const API_URL = `${ROOT}api/psychologists.php`
+const FILTER_NAMES = ['name', 'specialty', 'modality', 'city', 'minPrice', 'maxPrice']
 
+const form = document.querySelector('#filters')
 const status = document.querySelector('#status')
 const list = document.querySelector('#psychologists')
-const form = document.querySelector('#register-form')
+const emptyState = document.querySelector('#empty-state')
 
-function createCard(psychologist) {
-  const card = document.createElement('li')
-  card.className = 'card'
+let lastRequest = 0
 
-  const name = document.createElement('h2')
-  name.className = 'card__name'
-  name.textContent = psychologist.name
-
-  const specialty = document.createElement('p')
-  specialty.className = 'card__specialty'
-  specialty.textContent = psychologist.specialty
-
-  const details = [
-    `Modalidad: ${psychologist.modality}`,
-    `Ciudad: ${psychologist.city}`,
-    `Precio por sesión: $${psychologist.price} MXN`,
-  ].map((text) => {
-    const detail = document.createElement('p')
-    detail.className = 'card__detail'
-    detail.textContent = text
-    return detail
-  })
-
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'card__button'
-  button.textContent = 'Agendar cita'
-  button.addEventListener('click', () => confirmAppointment(psychologist))
-
-  card.append(name, specialty, ...details, button)
-  return card
+// ESTADOS
+function showStatus(text, isError) {
+  status.textContent = text
+  status.classList.toggle('status-message--error', isError)
 }
 
-async function confirmAppointment(psychologist) {
-  const result = await Swal.fire({
-    title: '¿Agendar cita?',
-    text: `Vas a agendar una cita con ${psychologist.name} por $${psychologist.price} MXN.`,
-    icon: 'question',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, agendar',
-    cancelButtonText: 'Cancelar',
+// FILTROS
+function addOptions(select, items) {
+  items.forEach((item) => {
+    const option = document.createElement('option')
+    option.value = item.id
+    option.textContent = item.name
+    select.append(option)
   })
+}
 
-  if (result.isConfirmed) {
-    Swal.fire({
-      title: '¡Cita agendada!',
-      text: `Tu cita con ${psychologist.name} quedó registrada.`,
-      icon: 'success',
-    })
+async function loadFilterOptions() {
+  const response = await fetch(`${API_URL}?action=filters`)
+
+  if (!response.ok) {
+    throw new Error('Respuesta no válida')
   }
+
+  const body = await response.json()
+  addOptions(form.elements.specialty, body.specialties)
+  addOptions(form.elements.city, body.cities)
 }
 
-async function loadPsychologists() {
-  status.textContent = 'Cargando psicólogos...'
-  status.classList.remove('status--error')
+function fillFormFromUrl() {
+  const params = new URLSearchParams(window.location.search)
 
-  try {
-    const response = await fetch(API_URL)
+  FILTER_NAMES.forEach((name) => {
+    const value = params.get(name)
 
-    if (!response.ok) {
-      throw new Error(`Error HTTP ${response.status}`)
+    if (value !== null) {
+      form.elements[name].value = value
     }
-
-    const psychologists = await response.json()
-
-    list.replaceChildren(...psychologists.map(createCard))
-    status.textContent = ''
-  } catch (error) {
-    console.error('No se pudieron cargar los psicólogos:', error)
-
-    status.textContent =
-      'No pudimos cargar la lista de psicólogos. Inténtalo de nuevo más tarde.'
-    status.classList.add('status--error')
-
-    Swal.fire({
-      title: 'Error al cargar',
-      text: 'No pudimos obtener la lista de psicólogos. Revisa tu conexión e inténtalo de nuevo.',
-      icon: 'error',
-    })
-  }
+  })
 }
 
-async function registerPsychologist(event) {
-  event.preventDefault()
+function readFilters() {
+  const filters = {}
+
+  FILTER_NAMES.forEach((name) => {
+    filters[name] = form.elements[name].value.trim()
+  })
+
+  return filters
+}
+
+function validateFilters(filters) {
+  const errors = {}
+
+  if (filters.name.length > 100) {
+    errors.name = 'Escribe un nombre de máximo 100 caracteres.'
+  }
+
+  if (filters.minPrice !== '' && Number(filters.minPrice) < 0) {
+    errors.minPrice = 'Escribe un precio mínimo de 0 o más.'
+  }
+
+  if (filters.maxPrice !== '' && Number(filters.maxPrice) < 0) {
+    errors.maxPrice = 'Escribe un precio máximo de 0 o más.'
+  }
+
+  if (
+    filters.minPrice !== '' &&
+    filters.maxPrice !== '' &&
+    Number(filters.minPrice) > Number(filters.maxPrice)
+  ) {
+    errors.maxPrice = 'El precio máximo debe ser mayor o igual al mínimo.'
+  }
+
+  return errors
+}
+
+// BUSQUEDA
+async function search() {
   clearErrors(form)
 
-  const data = Object.fromEntries(new FormData(form))
-  const errors = validatePsychologist(data)
+  const filters = readFilters()
+  const errors = validateFilters(filters)
+
   if (Object.keys(errors).length > 0) {
     showErrors(form, errors)
     return
   }
 
-  const submit = form.querySelector('[type="submit"]')
-  submit.disabled = true
+  const params = new URLSearchParams()
+  FILTER_NAMES.forEach((name) => {
+    if (filters[name] !== '') {
+      params.set(name, filters[name])
+    }
+  })
+
+  history.replaceState(null, '', `?${params.toString()}`)
+
+  lastRequest = lastRequest + 1
+  const requestNumber = lastRequest
+
+  showStatus('Buscando especialistas...', false)
+  list.setAttribute('aria-busy', 'true')
+  emptyState.hidden = true
 
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...data, price: Number(data.price) }),
-    })
-
+    const response = await fetch(`${API_URL}?${params.toString()}`)
     const body = await response.json()
 
+    if (requestNumber !== lastRequest) {
+      return
+    }
+
     if (response.status === 422) {
-      if (body.fields) {
-        showErrors(form, body.fields)
-      }
-      Swal.fire({ title: 'Datos inválidos', text: body.error, icon: 'warning' })
+      showErrors(form, body.fields)
+      showStatus(body.error, true)
       return
     }
 
     if (!response.ok) {
-      throw new Error(body.error || `Error HTTP ${response.status}`)
+      throw new Error('Respuesta no válida')
     }
-    list.append(createCard(body))
-    form.reset()
 
-    Swal.fire({
-      title: '¡Registrado!',
-      text: `${body.name} ya aparece en la lista.`,
-      icon: 'success',
-    })
-  } catch (error) {
-    console.error('No se pudo registrar el psicólogo:', error)
+    const psychologists = body.psychologists
+    list.replaceChildren(
+      ...psychologists.map((psychologist) => createPsychologistCard(psychologist, ROOT)),
+    )
 
-    Swal.fire({
-      title: 'Error al registrar',
-      text: 'No pudimos guardar el psicólogo. Inténtalo de nuevo más tarde.',
-      icon: 'error',
-    })
+    if (psychologists.length === 0) {
+      showStatus('', false)
+      emptyState.hidden = false
+    } else if (psychologists.length === 1) {
+      showStatus('Encontramos 1 especialista.', false)
+    } else {
+      showStatus(`Encontramos ${psychologists.length} especialistas.`, false)
+    }
+  } catch {
+    list.replaceChildren()
+    showStatus(
+      'No pudimos cargar los especialistas. Revisa tu conexión y vuelve a intentarlo.',
+      true,
+    )
   } finally {
-    submit.disabled = false
+    list.removeAttribute('aria-busy')
   }
 }
 
-form.addEventListener('submit', registerPsychologist)
-loadPsychologists()
+function clearFilters() {
+  form.reset()
+  search()
+}
+
+// EVENTOS
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  search()
+})
+
+form.querySelectorAll('select').forEach((select) => {
+  select.addEventListener('change', search)
+})
+
+document.querySelector('#clear-filters').addEventListener('click', clearFilters)
+document.querySelector('#empty-clear').addEventListener('click', clearFilters)
+
+// INICIO
+async function initSearchPage() {
+  showStatus('Cargando filtros...', false)
+
+  try {
+    await loadFilterOptions()
+  } catch {
+    showStatus(
+      'No pudimos cargar las opciones de los filtros. Recarga la página para intentarlo de nuevo.',
+      true,
+    )
+    return
+  }
+
+  fillFormFromUrl()
+  search()
+}
+
+initSearchPage()

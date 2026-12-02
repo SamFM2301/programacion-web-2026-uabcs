@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mente | Panel de administración</title>
+
+    <link rel="stylesheet" href="../styles/global.css" />
+    <link rel="stylesheet" href="../styles/layout.css" />
+    <link rel="stylesheet" href="../styles/appointments.css" />
+    <link rel="stylesheet" href="../styles/admin.css" />
+
+    <script type="module" src="../scripts/components/header-menu.js"></script>
+    <script type="module" src="../scripts/components/theme-switch.js"></script>
+    <script type="module" src="../scripts/components/session-header.js"></script>
+    <script type="module" src="../scripts/pages/admin-panel.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container header__container">
+        <a href="../index.html" class="header__brand">
+          <img
+            src="../assets/img/mente-logo.webp"
+            class="header__logo"
+            alt="Mente, ir al inicio"
+          />
+        </a>
+
+        <nav class="header__nav" id="header-nav" aria-label="Navegación principal">
+          <ul class="header__list">
+            <li>
+              <a href="psychologists.html" class="header__link">Encontrar psicólogo</a>
+            </li>
+            <li>
+              <a href="../index.html#how-it-works" class="header__link">Cómo funciona</a>
+            </li>
+          </ul>
+
+          <div class="header__session" data-root="../">
+            <a href="login.html" class="btn btn--ghost">Iniciar sesión</a>
+            <a href="login.html?mode=register" class="btn btn--primary">Registrarse</a>
+          </div>
+        </nav>
+
+        <div class="header__actions">
+          <button
+            class="theme-switch"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Modo oscuro"
+          >
+            <span class="theme-switch__thumb"></span>
+            <svg class="theme-switch__icon theme-switch__icon--sun" aria-hidden="true">
+              <use href="../assets/icons/sprite.svg#sun"></use>
+            </svg>
+            <svg class="theme-switch__icon theme-switch__icon--moon" aria-hidden="true">
+              <use href="../assets/icons/sprite.svg#moon"></use>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          class="header__menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="header-nav"
+        >
+          <svg class="header__menu-icon" aria-hidden="true">
+            <use href="../assets/icons/sprite.svg#menu"></use>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container appointments-page">
+      <div class="appointments-page__header">
+        <div>
+          <h1 class="page-title">Panel de administración</h1>
+          <p class="page-subtitle">Revisa a los especialistas, sus citas y las cancelaciones.</p>
+        </div>
+      </div>
+
+      <p class="status-message" id="status" role="status">Cargando el panel...</p>
+
+      <!-- CONTADORES -->
+      <ul class="counters" id="counters" aria-label="Resumen general" hidden>
+        <li class="counter">
+          <span class="counter__value" id="count-psychologists">0</span>
+          <span class="counter__label">Psicólogos activos</span>
+        </li>
+        <li class="counter">
+          <span class="counter__value" id="count-upcoming">0</span>
+          <span class="counter__label">Citas próximas</span>
+        </li>
+        <li class="counter">
+          <span class="counter__value" id="count-cancelled">0</span>
+          <span class="counter__label">Citas canceladas</span>
+        </li>
+      </ul>
+
+      <!-- PSICOLOGOS -->
+      <section class="appointments" id="psychologists-section" aria-labelledby="psychologists-title" hidden>
+        <h2 class="appointments__title" id="psychologists-title">Psicólogos</h2>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Especialista</th>
+                <th scope="col">Especialidad</th>
+                <th scope="col">Ciudad</th>
+                <th scope="col">Costo</th>
+                <th scope="col">Citas</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="psychologists-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CITAS DE UN PSICOLOGO -->
+      <section class="admin-panel" id="detail-section" aria-labelledby="detail-title" hidden>
+        <div class="admin-panel__header">
+          <h2 class="appointments__title" id="detail-title" tabindex="-1"></h2>
+          <button type="button" class="btn btn--secondary" id="close-detail">Cerrar</button>
+        </div>
+
+        <div class="table-wrapper" id="detail-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Hora</th>
+                <th scope="col">Paciente</th>
+                <th scope="col">Modalidad</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Motivo de cancelación</th>
+              </tr>
+            </thead>
+            <tbody id="detail-body"></tbody>
+          </table>
+        </div>
+
+        <p class="form-hint" id="detail-empty" hidden>Este especialista todavía no tiene citas.</p>
+      </section>
+
+      <!-- EDITAR PSICOLOGO -->
+      <section class="admin-panel" id="edit-section" aria-labelledby="edit-title" hidden>
+        <div class="admin-panel__header">
+          <h2 class="appointments__title" id="edit-title" tabindex="-1"></h2>
+        </div>
+
+        <form class="edit-form" id="edit-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="edit-name">Nombre completo</label>
+            <input class="form-input" id="edit-name" name="fullName" type="text" maxlength="100" required />
+            <p class="field-error" data-error-for="fullName"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="edit-price">Costo por sesión (MXN)</label>
+            <input class="form-input" id="edit-price" name="price" type="number" min="100" max="5000" step="50" required />
+            <p class="field-error" data-error-for="price"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="edit-specialty">Especialidad</label>
+            <select class="form-input" id="edit-specialty" name="specialtyId" required></select>
+            <p class="field-error" data-error-for="specialtyId"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="edit-city">Ciudad</label>
+            <select class="form-input" id="edit-city" name="cityId" required></select>
+            <p class="field-error" data-error-for="cityId"></p>
+          </div>
+
+          <fieldset class="form-field edit-form__wide">
+            <legend class="form-label">Modalidades</legend>
+            <div class="edit-form__checks">
+              <label class="edit-form__check">
+                <input type="checkbox" name="offersOnline" id="edit-online" />
+                En línea
+              </label>
+              <label class="edit-form__check">
+                <input type="checkbox" name="offersInPerson" id="edit-in-person" />
+                Presencial
+              </label>
+            </div>
+            <p class="field-error" data-error-for="offersOnline"></p>
+          </fieldset>
+
+          <div class="form-field edit-form__wide">
+            <label class="form-label" for="edit-address">Dirección del consultorio</label>
+            <input class="form-input" id="edit-address" name="officeAddress" type="text" maxlength="255" required />
+            <p class="field-error" data-error-for="officeAddress"></p>
+          </div>
+
+          <div class="form-field edit-form__wide">
+            <label class="form-label" for="edit-description">Descripción</label>
+            <textarea class="form-input edit-form__area" id="edit-description" name="description" rows="5" maxlength="1000" required aria-describedby="edit-description-hint"></textarea>
+            <p class="form-hint" id="edit-description-hint">De 20 a 1000 caracteres. Aparece en el perfil público.</p>
+            <p class="field-error" data-error-for="description"></p>
+          </div>
+
+          <p class="status-message edit-form__wide" id="edit-message" role="alert"></p>
+
+          <div class="edit-form__actions edit-form__wide">
+            <button type="submit" class="btn btn--primary" id="save-button">Guardar cambios</button>
+            <button type="button" class="btn btn--secondary" id="cancel-edit">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- BITACORA -->
+      <section class="appointments" id="logs-section" aria-labelledby="logs-title" hidden>
+        <h2 class="appointments__title" id="logs-title">Bitácora de cancelaciones</h2>
+        <p class="form-hint">Se registra automáticamente cada vez que se cancela una cita. Muestra las 50 más recientes.</p>
+
+        <div class="table-wrapper" id="logs-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha del cambio</th>
+                <th scope="col">Cita</th>
+                <th scope="col">Especialista</th>
+                <th scope="col">Paciente</th>
+                <th scope="col">Motivo</th>
+              </tr>
+            </thead>
+            <tbody id="logs-body"></tbody>
+          </table>
+        </div>
+
+        <p class="form-hint" id="logs-empty" hidden>Todavía no hay cancelaciones registradas.</p>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__info">
+          <img
+            src="../assets/img/mente-logo-plain.webp"
+            class="footer__logo"
+            alt="Mente"
+          />
+          <p class="footer__text">
+            Plataforma para encontrar psicólogos en Baja California Sur y agendar
+            citas en línea o presenciales.
+          </p>
+        </div>
+
+        <nav aria-label="Enlaces del sitio">
+          <h2 class="footer__heading">Navegación</h2>
+          <ul>
+            <li><a href="../index.html" class="footer__link">Inicio</a></li>
+            <li><a href="psychologists.html" class="footer__link">Encontrar psicólogo</a></li>
+            <li><a href="../index.html#how-it-works" class="footer__link">Cómo funciona</a></li>
+            <li><a href="login.html" class="footer__link">Iniciar sesión</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>&copy; 2026 Mente. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

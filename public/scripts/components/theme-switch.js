@@ -2,13 +2,19 @@ import { getSavedTheme, saveTheme, applyTheme } from '../utils/theme.js'
 
 const themeSwitch = document.querySelector('.theme-switch')
 
-themeSwitch.setAttribute('aria-checked', getSavedTheme() === 'dark')
+// INTERRUPTOR DE TEMA
+if (themeSwitch) {
+  themeSwitch.setAttribute('aria-checked', String(getSavedTheme() === 'dark'))
 
-themeSwitch.addEventListener('click', () => {
-  const isDark = themeSwitch.getAttribute('aria-checked') === 'true'
-  const newTheme = isDark ? 'light' : 'dark'
+  themeSwitch.addEventListener('click', () => {
+    let newTheme = 'dark'
 
-  themeSwitch.setAttribute('aria-checked', newTheme === 'dark')
-  applyTheme(newTheme)
-  saveTheme(newTheme)
-})
+    if (themeSwitch.getAttribute('aria-checked') === 'true') {
+      newTheme = 'light'
+    }
+
+    themeSwitch.setAttribute('aria-checked', String(newTheme === 'dark'))
+    applyTheme(newTheme)
+    saveTheme(newTheme)
+  })
+}

@@ -1,18 +1,29 @@
 const STORAGE_KEY = 'mente-preferences'
 
+// PREFERENCIA GUARDADA
 export function getSavedTheme() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return saved?.theme === 'dark' ? 'dark' : 'light'
+
+    if (saved && saved.theme === 'dark') {
+      return 'dark'
+    }
+
+    return 'light'
   } catch {
     return 'light'
   }
 }
 
 export function saveTheme(theme) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme }))
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme }))
+  } catch {
+    return
+  }
 }
 
+// APLICAR TEMA
 export function applyTheme(theme) {
   const root = document.documentElement
 
@@ -23,5 +34,4 @@ export function applyTheme(theme) {
   }
 }
 
-// Al cargar cualquier página se aplica el tema guardado
 applyTheme(getSavedTheme())

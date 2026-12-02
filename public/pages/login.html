@@ -3,35 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Mente - regístrate o inicia sesión con nosotros para una mejor experiencia
-    </title>
+    <title>Mente | Inicia sesión o crea tu cuenta</title>
 
     <link rel="stylesheet" href="../styles/global.css" />
     <link rel="stylesheet" href="../styles/login.css" />
   </head>
   <body>
-    <svg
-      aria-hidden="true"
-      style="position: absolute; width: 0; height: 0; overflow: hidden"
-    >
-      <use xlink:href="../assets/icons/sprite.svg#mail"></use>
-      <use xlink:href="../assets/icons/sprite.svg#lock"></use>
-      <use xlink:href="../assets/icons/sprite.svg#eye"></use>
-      <use xlink:href="../assets/icons/sprite.svg#eye-off"></use>
-      <use xlink:href="../assets/icons/sprite.svg#user"></use>
-      <use xlink:href="../assets/icons/sprite.svg#users"></use>
-      <use xlink:href="../assets/icons/sprite.svg#calendar"></use>
-      <use xlink:href="../assets/icons/sprite.svg#phone"></use>
-    </svg>
-
+    <!-- HEADER -->
     <header class="header">
       <div class="container">
         <a href="../index.html">
-          <img src="../assets/img/mente-logo.webp" alt="Logo de mente" />
+          <img src="../assets/img/mente-logo.webp" alt="Mente, ir al inicio" />
         </a>
 
-        <a href="../index.html">&leftarrow; Regresar</a>
+        <a href="../index.html" class="back-link">&leftarrow; Regresar al inicio</a>
       </div>
     </header>
 
@@ -39,11 +24,14 @@
       <h1 class="sr-only">Mente: inicia sesión o crea tu cuenta</h1>
 
       <div class="container">
-        <div class="info-section inverted">hola</div>
+        <div class="info-section inverted">
+          <img src="../assets/img/psychology-meeting.webp" alt="" />
+        </div>
 
-        <form action="#" method="post" id="login" class="login" novalidate>
+        <!-- INICIO DE SESION -->
+        <form id="login" class="login" novalidate>
           <div class="login-header">
-            <span class="tag">PORTAL PACIENTE: MÉXICO</span>
+            <span class="tag">PACIENTES Y ESPECIALISTAS</span>
             <h2>Bienvenido de nuevo</h2>
             <p>Ingresa a tu cuenta para continuar con tu proceso terapéutico</p>
           </div>
@@ -58,14 +46,14 @@
               <input
                 type="email"
                 id="login-email"
-                name="user-email"
+                name="email"
                 class="input-text"
                 placeholder="ejemplo@correo.com"
                 autocomplete="email"
                 required
               />
             </div>
-            <span class="field-error" data-error-for="user-email"></span>
+            <span class="field-error" data-error-for="email"></span>
           </div>
 
           <div class="field">
@@ -78,9 +66,9 @@
               <input
                 type="password"
                 id="login-password"
-                name="user-password"
+                name="password"
                 class="input-text"
-                placeholder="Tu contraseña segura"
+                placeholder="Tu contraseña"
                 autocomplete="current-password"
                 required
               />
@@ -100,22 +88,12 @@
                 </svg>
               </button>
             </div>
-            <span class="field-error" data-error-for="user-password"></span>
+            <span class="field-error" data-error-for="password"></span>
           </div>
 
-          <div class="check">
-            <label>
-              <input type="checkbox" name="remember-me" />
-              Recuérdame
-            </label>
-            <a href="#">¿Olvidaste tu contraseña?</a>
-          </div>
+          <p class="form-message" role="status"></p>
 
-          <p class="form-message"></p>
-
-          <button type="submit" id="btn-login" class="btn-login">
-            Iniciar sesión &rightarrow;
-          </button>
+          <button type="submit" class="btn-login">Iniciar sesión</button>
 
           <span class="login-link">
             ¿Aún no tienes cuenta?
@@ -123,115 +101,33 @@
           </span>
         </form>
 
-        <form
-          action="#"
-          method="post"
-          id="register"
-          class="register"
-          novalidate
-          inert
-        >
+        <!-- REGISTRO -->
+        <form id="register" class="register" novalidate inert>
           <div class="login-header">
-            <span class="tag">PORTAL PACIENTE: MÉXICO</span>
+            <span class="tag">PORTAL PACIENTE</span>
             <h2>Crea tu cuenta</h2>
-            <p>Regístrate para comenzar tu proceso terapéutico con nosotros</p>
+            <p>Regístrate para agendar citas con nuestros especialistas</p>
           </div>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="register-name" class="label">Nombre</label>
-              <div class="input-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use xlink:href="../assets/icons/sprite.svg#user"></use>
-                </svg>
+          <div class="field">
+            <label for="register-name" class="label">Nombre completo</label>
+            <div class="input-icon">
+              <svg class="icon" aria-hidden="true">
+                <use xlink:href="../assets/icons/sprite.svg#user"></use>
+              </svg>
 
-                <input
-                  type="text"
-                  id="register-name"
-                  name="user-name"
-                  class="input-text"
-                  placeholder="Tu nombre"
-                  autocomplete="given-name"
-                  required
-                  minlength="2"
-                  maxlength="50"
-                />
-              </div>
-              <span class="field-error" data-error-for="user-name"></span>
+              <input
+                type="text"
+                id="register-name"
+                name="fullName"
+                class="input-text"
+                placeholder="Nombre y apellidos"
+                autocomplete="name"
+                required
+                maxlength="100"
+              />
             </div>
-
-            <div class="field">
-              <label for="register-lastname" class="label">Apellidos</label>
-              <div class="input-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use xlink:href="../assets/icons/sprite.svg#user"></use>
-                </svg>
-
-                <input
-                  type="text"
-                  id="register-lastname"
-                  name="user-lastname"
-                  class="input-text"
-                  placeholder="Tus apellidos"
-                  autocomplete="family-name"
-                  required
-                  minlength="2"
-                  maxlength="80"
-                />
-              </div>
-              <span class="field-error" data-error-for="user-lastname"></span>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="register-birthdate" class="label">
-                Fecha de nacimiento
-              </label>
-              <div class="input-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use xlink:href="../assets/icons/sprite.svg#calendar"></use>
-                </svg>
-
-                <input
-                  type="date"
-                  id="register-birthdate"
-                  name="user-birthdate"
-                  class="input-text"
-                  autocomplete="bday"
-                  aria-describedby="register-birthdate-hint"
-                  required
-                />
-              </div>
-              <small id="register-birthdate-hint" class="hint">
-                Debes ser mayor de 18 años.
-              </small>
-              <span class="field-error" data-error-for="user-birthdate"></span>
-            </div>
-
-            <div class="field">
-              <label for="register-sex" class="label">Sexo</label>
-              <div class="input-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use xlink:href="../assets/icons/sprite.svg#users"></use>
-                </svg>
-
-                <select
-                  id="register-sex"
-                  name="user-sex"
-                  class="input-text"
-                  autocomplete="sex"
-                  required
-                >
-                  <option value="" selected disabled>Selecciona</option>
-                  <option value="female">Femenino</option>
-                  <option value="male">Masculino</option>
-                  <option value="other">Otro</option>
-                  <option value="unspecified">Prefiero no decirlo</option>
-                </select>
-              </div>
-              <span class="field-error" data-error-for="user-sex"></span>
-            </div>
+            <span class="field-error" data-error-for="fullName"></span>
           </div>
 
           <div class="field-row">
@@ -247,14 +143,15 @@
                 <input
                   type="email"
                   id="register-email"
-                  name="user-email"
+                  name="email"
                   class="input-text"
                   placeholder="ejemplo@correo.com"
                   autocomplete="email"
                   required
+                  maxlength="150"
                 />
               </div>
-              <span class="field-error" data-error-for="user-email"></span>
+              <span class="field-error" data-error-for="email"></span>
             </div>
 
             <div class="field">
@@ -267,15 +164,18 @@
                 <input
                   type="tel"
                   id="register-phone"
-                  name="user-phone"
+                  name="phone"
                   class="input-text"
-                  placeholder="612 123 4567"
-                  autocomplete="tel"
+                  placeholder="6121234567"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  aria-describedby="register-phone-hint"
                   required
-                  maxlength="14"
+                  maxlength="12"
                 />
               </div>
-              <span class="field-error" data-error-for="user-phone"></span>
+              <small id="register-phone-hint" class="hint">10 dígitos.</small>
+              <span class="field-error" data-error-for="phone"></span>
             </div>
           </div>
 
@@ -289,11 +189,12 @@
               <input
                 type="password"
                 id="register-password"
-                name="user-password"
+                name="password"
                 class="input-text"
                 placeholder="Crea una contraseña segura"
                 required
                 minlength="8"
+                maxlength="72"
                 autocomplete="new-password"
                 aria-describedby="register-password-hint"
               />
@@ -314,10 +215,10 @@
               </button>
             </div>
             <small id="register-password-hint" class="hint">
-              Mínimo 8 caracteres, con al menos una mayúscula, una minúscula y
+              De 8 a 72 caracteres, con al menos una mayúscula, una minúscula y
               un número.
             </small>
-            <span class="field-error" data-error-for="user-password"></span>
+            <span class="field-error" data-error-for="password"></span>
           </div>
 
           <div class="field">
@@ -332,11 +233,11 @@
               <input
                 type="password"
                 id="register-password-confirm"
-                name="user-password-confirm"
+                name="passwordConfirm"
                 class="input-text"
                 placeholder="Repite tu contraseña"
                 required
-                minlength="8"
+                maxlength="72"
                 autocomplete="new-password"
               />
 
@@ -355,36 +256,23 @@
                 </svg>
               </button>
             </div>
-            <span
-              class="field-error"
-              data-error-for="user-password-confirm"
-            ></span>
+            <span class="field-error" data-error-for="passwordConfirm"></span>
           </div>
 
           <div class="consent">
             <label>
-              <input
-                type="checkbox"
-                name="accept-privacy"
-                value="yes"
-                required
-              />
+              <input type="checkbox" name="acceptPrivacy" value="yes" required />
               <span>
-                He leído y acepto el
-                <a href="#">Aviso de Privacidad</a> y los
-                <a href="#">Términos y Condiciones</a>, y otorgo mi
-                consentimiento expreso para el tratamiento de mis datos
-                personales sensibles.
+                Acepto que Mente guarde mis datos personales para gestionar mis
+                citas.
               </span>
             </label>
-            <span class="field-error" data-error-for="accept-privacy"></span>
+            <span class="field-error" data-error-for="acceptPrivacy"></span>
           </div>
 
-          <p class="form-message"></p>
+          <p class="form-message" role="status"></p>
 
-          <button type="submit" id="btn-register" class="btn-login">
-            Crear cuenta &rightarrow;
-          </button>
+          <button type="submit" class="btn-login">Crear cuenta</button>
 
           <span class="login-link">
             ¿Ya tienes cuenta?
@@ -394,11 +282,10 @@
       </div>
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
       <div class="container">
-        <small>
-          &copy; 2026 Mente Salud Mental S.L. Todos los derechos reservados.
-        </small>
+        <small>&copy; 2026 Mente. Todos los derechos reservados.</small>
       </div>
     </footer>
 

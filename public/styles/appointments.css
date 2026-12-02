@@ -1,0 +1,259 @@
+/* 1. ESTRUCTURA */
+
+.appointments-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.appointments-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.appointments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.appointments[hidden],
+.appointments-page__header .btn[hidden],
+.appointments .form-hint[hidden] {
+  display: none;
+}
+
+.appointments__title {
+  font-size: var(--fs-xl);
+  color: var(--color-heading);
+}
+
+.appointment-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-5);
+}
+
+/* 2. TARJETA DE CITA */
+
+.appointment-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.appointment-card--completed {
+  border-left-color: var(--color-success);
+}
+
+.appointment-card--cancelled {
+  border-left-color: var(--color-border-strong);
+}
+
+.appointment-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.appointment-card__when {
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+}
+
+.appointment-card__when::first-letter {
+  text-transform: uppercase;
+}
+
+.appointment-card__name {
+  font-size: var(--fs-lg);
+}
+
+.appointment-card__name a {
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-underline);
+  text-underline-offset: 3px;
+}
+
+.appointment-card__name a:hover {
+  color: var(--color-accent);
+}
+
+.appointment-card__name a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.appointment-card__specialty {
+  margin-top: calc(var(--space-2) * -1);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent);
+}
+
+.appointment-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-medium);
+}
+
+.appointment-card__details li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.appointment-card__price,
+.appointment-card__note,
+.appointment-card__reason {
+  font-size: var(--fs-md);
+  color: var(--color-text-secondary);
+}
+
+.appointment-card__price strong,
+.appointment-card__note strong,
+.appointment-card__reason strong {
+  color: var(--color-text-primary);
+}
+
+.appointment-card__reason {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-field);
+}
+
+.appointment-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.btn--danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.btn--danger:not(:disabled):hover {
+  background-color: var(--color-error-bg);
+}
+
+/* 3. ESTADO DE LA CITA */
+
+.badge {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.badge--scheduled {
+  background-color: var(--color-field);
+  color: var(--color-primary);
+}
+
+.badge--completed {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.badge--cancelled {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.badge--external {
+  background-color: var(--color-step-icon-bg-alt);
+  color: var(--color-accent);
+}
+
+.appointment-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 4. CONTADORES */
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.counters[hidden] {
+  display: none;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.counter__value {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+}
+
+.counter__label {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* 5. RESPONSIVE */
+
+/* 5.1 MOVIL */
+@media (max-width: 767px) {
+  .counters {
+    gap: var(--space-2);
+  }
+
+  .counter {
+    padding: var(--space-3);
+  }
+
+  .counter__value {
+    font-size: var(--fs-2xl);
+  }
+
+  .counter__label {
+    font-size: var(--fs-xs);
+  }
+
+  .appointments-page__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .appointment-list {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-card {
+    padding: var(--space-5);
+  }
+}

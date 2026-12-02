@@ -1,0 +1,154 @@
+/* 1. TABLAS */
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.table-wrapper[hidden] {
+  display: none;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table th {
+  background-color: var(--color-field);
+  color: var(--color-heading);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-chip-hover);
+}
+
+.data-table__sub {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+}
+
+.data-table__actions {
+  display: flex;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+/* 2. PANELES DE DETALLE Y EDICION */
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--color-card);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-panel[hidden],
+.admin-panel .form-hint[hidden] {
+  display: none;
+}
+
+.admin-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.admin-panel__header h2:focus {
+  outline: none;
+}
+
+.admin-panel .table-wrapper {
+  box-shadow: none;
+}
+
+/* 3. FORMULARIO DE EDICION */
+
+.edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+.edit-form__wide {
+  grid-column: 1 / -1;
+}
+
+.edit-form fieldset {
+  border: none;
+}
+
+.edit-form__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.edit-form__check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.edit-form__check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+.edit-form__area {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.edit-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* 4. RESPONSIVE */
+
+/* 4.1 MOVIL */
+@media (max-width: 767px) {
+  .admin-panel {
+    padding: var(--space-4);
+  }
+
+  .admin-panel__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-form {
+    grid-template-columns: 1fr;
+  }
+}
