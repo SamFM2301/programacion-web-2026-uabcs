@@ -22,7 +22,7 @@ CREATE TABLE users (
   email VARCHAR(150) NOT NULL UNIQUE,
   phone VARBINARY(32) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
-  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  is_active INT NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -34,8 +34,8 @@ CREATE TABLE psychologists (
   city_id INT NOT NULL,
   description TEXT NOT NULL,
   session_price DECIMAL(8, 2) NOT NULL,
-  offers_online TINYINT(1) NOT NULL DEFAULT 0,
-  offers_in_person TINYINT(1) NOT NULL DEFAULT 0,
+  offers_online INT NOT NULL DEFAULT 0,
+  offers_in_person INT NOT NULL DEFAULT 0,
   office_address VARCHAR(255) NOT NULL,
   
   FOREIGN KEY (user_id) REFERENCES users (id),

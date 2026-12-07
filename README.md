@@ -7,6 +7,11 @@ Proyecto final de Programación Web y Base de Datos (UABCS, 2026).
 - **Backend:** PHP 8 con PDO, patrón MVC con funciones.
 - **Base de datos:** MariaDB / MySQL (XAMPP).
 
+## Integrantes del equipo
+
+- Jose Isaac Camacho Vazquez
+- Esteban Samuel Frias Martinez
+
 ## Estructura
 
 ```
